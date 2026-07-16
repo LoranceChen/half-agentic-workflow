@@ -111,14 +111,21 @@ for markdown in root.rglob("*.md"):
 if errors:
     raise SystemExit("Structure check failed: broken Markdown links:\n" + "\n".join(errors))
 
-forbidden = re.compile(
-    r"serverproject|nbago|ai-game-developer|gamecorecscommon|shardingsvr|langfuse-stop-hook",
-    re.IGNORECASE,
-)
+forbidden_file = root / "scripts" / "forbidden-names.txt"
+if not forbidden_file.exists():
+    raise SystemExit("Structure check failed: scripts/forbidden-names.txt is missing")
+forbidden_terms = [
+    line.strip()
+    for line in forbidden_file.read_text(encoding="utf-8").splitlines()
+    if line.strip() and not line.startswith("#")
+]
+forbidden = re.compile("|".join(re.escape(t) for t in forbidden_terms), re.IGNORECASE)
 for candidate in root.rglob("*"):
     if not candidate.is_file():
         continue
     if candidate == root / "scripts/verify-kit-structure.sh":
+        continue
+    if candidate == forbidden_file:
         continue
     if candidate.suffix not in {".md", ".yml", ".toml", ".mjs"} and candidate.name != ".gitignore":
         continue

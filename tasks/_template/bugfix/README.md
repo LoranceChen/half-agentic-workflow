@@ -7,12 +7,13 @@ Create `BUGxx-topic.md` only when a repeated failed fix, high-risk regression, o
 
 ## Symptom
 ## Evidence
-## Attempts
+## Timeline
 ## Root Cause
-## Decision
+## Wrong Path
 ## Fix
 ## Verification
-## Follow-Up
+## Residual Risk
+## Plan Impact
 ```
 
 The parent `plan.md` still owns the blocking fix, refactor, decision, or validation step. A `BUGxx` record is evidence, not progress or an automatic refactor threshold. Cluster repeated defects by shared owner, invariant, source of truth, or design assumption rather than attempt count.

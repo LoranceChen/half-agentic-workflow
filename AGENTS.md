@@ -33,11 +33,15 @@ Do not recover work by scanning archive, legacy, or historical task directories.
 |------|-------|
 | Machine-readable workflow route | `.agents/workflow.yml` |
 | Always-on engineering rules | `.agents/rules/development-guide.md` |
+| Requirement analysis trigger | `.agents/rules/requirements-analysis.md` |
+| Implementation plan trigger | `.agents/rules/todolist-before-coding.md` |
+| Post-development documentation trigger | `.agents/rules/update-docs-after-development.md` |
 | Human-readable development loop | `.agents/standards/01-development-loop.md` |
 | Task grading and execution mode | `.agents/standards/02-task-levels-and-gates.md` |
 | Controlled / emergency handoff | `.agents/standards/03-handoff-and-recovery.md` |
 | Multi-agent roles and evidence | `.agents/standards/04-multi-agent-collaboration.md` |
 | Review findings and delivery gate | `.agents/standards/07-code-review.md` |
+| Complex architecture change execution | `.agents/standards/08-complex-architecture-change.md` |
 | Documentation structure and owner governance | `.agents/standards/12-document-system-governance.md` |
 | Concept overlap and owner self-review | `.agents/standards/13-concept-and-owner-review.md` |
 | Task workspace shape and recovery | `tasks/README.md` |

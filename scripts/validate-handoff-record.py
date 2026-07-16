@@ -48,7 +48,7 @@ def fail(message: str) -> None:
     raise ValueError(message)
 
 
-def parse_record(path: pathlib.Path) -> Tuple[dict, str]:
+def parse_record(path: pathlib.Path) -> Tuple[dict, str, str]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         fail("frontmatter is missing")
@@ -58,7 +58,7 @@ def parse_record(path: pathlib.Path) -> Tuple[dict, str]:
     metadata = yaml.safe_load(text[4:marker])
     if not isinstance(metadata, dict):
         fail("frontmatter must be a mapping")
-    return metadata, text[marker + 5 :]
+    return metadata, text[marker + 5 :], text[4:marker]
 
 
 def validate(
@@ -66,7 +66,7 @@ def validate(
     task: Optional[str],
     active_item_id: Optional[str],
 ) -> None:
-    metadata, body = parse_record(path)
+    metadata, body, raw_metadata = parse_record(path)
     schema = metadata.get("schema_version")
     if type(schema) is not int or schema not in {1, 2}:
         fail("schema_version must be 1 or 2")
@@ -119,6 +119,18 @@ def validate(
     missing_headings = sorted(BODY_HEADINGS - headings)
     if missing_headings:
         fail(f"record body sections are missing: {missing_headings}")
+
+    # Verify that Markdown link parentheses in active_item_text are
+    # encoded as \u0028 and \u0029 in the raw YAML source if present.
+    if "active_item_text" in raw_metadata and "(" in active_item_text:
+        yaml_line = next(
+            (line for line in raw_metadata.splitlines()
+             if line.strip().startswith("active_item_text:")),
+            None,
+        )
+        if yaml_line and r"\u0028" not in yaml_line and r"\u0029" not in yaml_line:
+            fail("active_item_text contains Markdown link parentheses but "
+                 "raw YAML source does not use \\u0028 / \\u0029 encoding")
 
 
 def main() -> int:

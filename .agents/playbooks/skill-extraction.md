@@ -1,5 +1,7 @@
 # Prompt: Skill Extraction
 
+Canonical owner: `.agents/skills/skill-maintenance/SKILL.md`
+
 目标：判断这次任务经验是否值得沉淀成 reusable skill，并在值得时写一个最小 skill 草案。
 
 请先回答：
@@ -33,3 +35,39 @@ Skill 必须包含：
 - 不要写入敏感日志、用户数据或业务私密信息。
 - 不要复制大段任务记录。
 - 只保留可复用 workflow。
+
+---
+
+Goal: determine whether this task experience is worth distilling into a reusable skill, and if so, write a minimal skill draft.
+
+Answer first:
+
+1. Does this experience recur?
+2. Is it reusable across people / tasks?
+3. Can it reduce context cost next time?
+4. Can it become clear steps or checklist items?
+5. Is it just a one-time task record?
+
+If worth distilling, create:
+
+```text
+.agents/skills/<skill-name>/SKILL.md
+```
+
+The skill must include:
+
+- name
+- description
+- trigger
+- required reads
+- steps
+- output
+- do not
+- verification
+
+Constraints:
+
+- Do not write one-time paths as global rules.
+- Do not include sensitive logs, user data, or business-private information.
+- Do not copy large task records.
+- Keep only reusable workflow.

@@ -69,7 +69,7 @@ printf '%s\n' \
   '- Next action: Continue P01.' \
   '- Read first: plan.md and this record.' \
   '- Do not touch: None.' > "${controlled_file}"
-sed -i "/^- \[ \] P01 phase gate/a\\  - Latest handoff: [${controlled_id}](records/${controlled_id}-handoff.md)" "${TASK_DIR}/plan.md"
+sed -i.bak "/^- \[ \] P01 phase gate/a\\  - Latest handoff: [${controlled_id}](records/${controlled_id}-handoff.md)" "${TASK_DIR}/plan.md" && rm -f "${TASK_DIR}/plan.md.bak"
 grep -A1 '^- \[ \] P01 phase gate' "${TASK_DIR}/plan.md" | grep -q "${controlled_id}" || fail "current item misses controlled pointer"
 
 emergency_id="20260716-142501-d4c3b2a1"
@@ -115,7 +115,7 @@ printf '%s\n' \
   '- Next action: Stabilize before P01.' \
   '- Read first: plan.md and this record.' \
   '- Do not touch: Original work until stabilization.' > "${emergency_file}"
-sed -i "s/${controlled_id}/${emergency_id}/g" "${TASK_DIR}/plan.md"
+sed -i.bak "s/${controlled_id}/${emergency_id}/g" "${TASK_DIR}/plan.md" && rm -f "${TASK_DIR}/plan.md.bak"
 [[ -f "${controlled_file}" ]] || fail "older immutable handoff was lost"
 grep -A1 '^- \[ \] P01 phase gate' "${TASK_DIR}/plan.md" | grep -q "${emergency_id}" || fail "latest pointer was not replaced"
 grep -q 'mode_source: safety_fallback' "${emergency_file}" || fail "emergency fallback source is missing"
@@ -132,14 +132,14 @@ fi
 
 invalid_schema="${TMP_DIR}/${controlled_id}-handoff.md"
 cp "${controlled_file}" "${invalid_schema}"
-sed -i 's/schema_version: 2/schema_version: 3/' "${invalid_schema}"
+sed -i.bak 's/schema_version: 2/schema_version: 3/' "${invalid_schema}" && rm -f "${invalid_schema}.bak"
 if python3 "${ROOT_DIR}/scripts/validate-handoff-record.py" "${invalid_schema}" >/dev/null 2>&1; then
   fail "unknown handoff schema was accepted"
 fi
 
 invalid_tuple="${TMP_DIR}/${emergency_id}-handoff.md"
 cp "${emergency_file}" "${invalid_tuple}"
-sed -i 's/consistency: best-effort/consistency: verified/' "${invalid_tuple}"
+sed -i.bak 's/consistency: best-effort/consistency: verified/' "${invalid_tuple}" && rm -f "${invalid_tuple}.bak"
 if python3 "${ROOT_DIR}/scripts/validate-handoff-record.py" "${invalid_tuple}" >/dev/null 2>&1; then
   fail "inconsistent handoff mode tuple was accepted"
 fi
@@ -150,7 +150,7 @@ if python3 "${ROOT_DIR}/scripts/validate-handoff-record.py" "${emergency_file}" 
 fi
 
 for phase_file in "${TASK_DIR}"/phases/*.md; do
-  sed -i -E 's/^- \[ \]/- [x]/' "${phase_file}"
+  sed -i.bak -E 's/^- \[ \]/- [x]/' "${phase_file}" && rm -f "${phase_file}.bak"
   if grep -q -E '^- \[ \]' "${phase_file}"; then
     fail "phase-local acceptance remains unresolved: ${phase_file}"
   fi
@@ -174,7 +174,7 @@ cp "${TASK_DIR}/backlog.md" "${TMP_DIR}/backlog/synthetic-follow-up.md"
 [[ -f "${TMP_DIR}/docs/synthetic-promotion.md" ]] || fail "docs-sync candidate was not promoted"
 [[ -f "${TMP_DIR}/backlog/synthetic-follow-up.md" ]] || fail "task backlog was not promoted"
 
-sed -i -E 's/^- \[ \]/- [x]/' "${TASK_DIR}/plan.md"
+sed -i.bak -E 's/^- \[ \]/- [x]/' "${TASK_DIR}/plan.md" && rm -f "${TASK_DIR}/plan.md.bak"
 if grep -q -E '^- \[ \]' "${TASK_DIR}/plan.md"; then
   fail "synthetic task plan still has unchecked items"
 fi

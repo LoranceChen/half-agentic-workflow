@@ -28,6 +28,7 @@ check_mirror() {
   fi
 }
 
+# Check SKILL.md mirrors in both directions
 while IFS= read -r source_file; do
   check_mirror "${source_file}" "${CLAUDE_SKILLS}"
 done < <(find "${AGENTS_SKILLS}" -mindepth 2 -maxdepth 2 -name SKILL.md -print | sort)
@@ -35,6 +36,23 @@ done < <(find "${AGENTS_SKILLS}" -mindepth 2 -maxdepth 2 -name SKILL.md -print |
 while IFS= read -r source_file; do
   check_mirror "${source_file}" "${AGENTS_SKILLS}"
 done < <(find "${CLAUDE_SKILLS}" -mindepth 2 -maxdepth 2 -name SKILL.md -print | sort)
+
+# Check auxiliary files (non-SKILL.md files in skill directories)
+while IFS= read -r source_file; do
+  relative="${source_file#"${AGENTS_SKILLS}/"}"
+  target_file="${CLAUDE_SKILLS}/${relative}"
+
+  if [[ ! -f "${target_file}" ]]; then
+    echo "Missing mirror: ${target_file#"${ROOT_DIR}/"}" >&2
+    status=1
+    continue
+  fi
+
+  if ! cmp -s "${source_file}" "${target_file}"; then
+    echo "Mirror differs: ${relative}" >&2
+    status=1
+  fi
+done < <(find "${AGENTS_SKILLS}" -type f ! -name SKILL.md -print | sort)
 
 if (( status != 0 )); then
   exit "${status}"

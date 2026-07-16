@@ -24,6 +24,7 @@ your-project/
 │   │   ├── 03-handoff-and-recovery.md
 │   │   ├── 04-multi-agent-collaboration.md
 │   │   ├── 07-code-review.md
+│   │   ├── 08-complex-architecture-change.md
 │   │   ├── 12-document-system-governance.md
 │   │   └── 13-concept-and-owner-review.md
 │   └── skills/

@@ -6,7 +6,7 @@ This file is an adapter, not the workflow owner. Customize the placeholders and 
 
 ## Project Snapshot
 
-- Project: `<project-name>`
+- Project: `half-agentic-workflow`
 - Type: `<backend / frontend / mobile / fullstack / library / data / infrastructure / docs>`
 - Main language: `<language>`
 - Build / test: `<commands>`

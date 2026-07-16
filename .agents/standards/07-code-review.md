@@ -1,6 +1,6 @@
 # Code Review Contract
 
-本文是 Practice Kit 的 Review finding 分类、证据语义和输出 gate owner。`.agents/standards/02-task-levels-and-gates.md` 负责是否可继续交付的政策，`.agents/workflow.yml` 只编码机器规则，review skills 和 playbooks 只实现本契约。
+本文是 Half-Agentic Workflow 的 Review finding 分类、证据语义和输出 gate owner。`.agents/standards/02-task-levels-and-gates.md` 负责是否可继续交付的政策，`.agents/workflow.yml` 只编码机器规则，review skills 和 playbooks 只实现本契约。
 
 Review 从 diff 出发，但必须沿真实行为追到足以判断 lifecycle、state owner、初始化、注册、依赖、失败和清理语义的位置。同一 owner、invariant、source of truth 或 design assumption 下的 finding 不应被当成互不相关的叶子问题。
 

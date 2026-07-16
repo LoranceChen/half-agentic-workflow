@@ -1,6 +1,6 @@
-# Agent Practice Kit
+# Half-Agentic Workflow
 
-`agent-practice-kit` is a project-independent repository skeleton for Agent-assisted engineering. It separates workflow control, reusable procedures, current task context, stable project knowledge, and deferred work so a new project can start with a small, recoverable operating model.
+`half-agentic-workflow` is a project-independent repository skeleton for Agent-assisted engineering. It separates workflow control, reusable procedures, current task context, stable project knowledge, and deferred work so a new project can start with a small, recoverable operating model.
 
 It is intentionally not a production policy bundle. Before adopting it, replace placeholders in `AGENTS.md`, set the target project's safety and authorization model, and add only the technical rules its stack requires.
 
@@ -35,7 +35,7 @@ is removed in the same change.
 ## Structure
 
 ```text
-agent-practice-kit/
+half-agentic-workflow/
 ├── AGENTS.md                     # cross-tool bootstrap and owner routes
 ├── CLAUDE.md                     # thin Claude Code adapter
 ├── .gitignore                    # generic local/build/credential exclusions

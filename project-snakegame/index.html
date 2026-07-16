@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f6f4">
+    <title>贪吃蛇</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <main class="game" aria-labelledby="game-title">
+      <header class="game__header">
+        <div>
+          <p class="game__eyebrow">SNAKE / 经典模式</p>
+          <h1 id="game-title">贪吃蛇</h1>
+        </div>
+
+        <div class="score" aria-label="当前分数">
+          <span>分数</span>
+          <strong id="score">0</strong>
+        </div>
+      </header>
+
+      <section class="board" aria-label="游戏区域">
+        <canvas
+          id="game-canvas"
+          width="600"
+          height="600"
+          tabindex="0"
+          aria-label="贪吃蛇游戏棋盘"
+        ></canvas>
+
+        <div class="board__overlay" id="game-overlay">
+          <p class="board__status" id="game-status" aria-live="polite">准备好了吗？</p>
+          <button class="primary-button" id="start-button" type="button">
+            <span aria-hidden="true">▶</span>
+            <span id="start-label">开始游戏</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="game__footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="state-label">等待开始</span>
+      </footer>
+    </main>
+
+    <script src="js/game.js"></script>
+  </body>
+</html>

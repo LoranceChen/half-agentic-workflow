@@ -1,0 +1,157 @@
+version: 4
+owner: workflow-route
+source_of_truth: true
+updated: 2026-07-16
+
+paths:
+  task_workspace: tasks/{task_id}
+  task_plan: tasks/{task_id}/plan.md
+  task_phase: tasks/{task_id}/phases/Pxx-topic.md
+  task_requirement: tasks/{task_id}/requirements/Rxx-topic/plan.md
+  task_bugfix: tasks/{task_id}/bugfix/BUGxx-topic.md
+  task_records: tasks/{task_id}/records
+  task_handoff: tasks/{task_id}/records/YYYYMMDD-HHMMSS-{unique_id}-handoff.md
+  task_evidence: tasks/{task_id}/evidence
+  task_docs_sync: tasks/{task_id}/docs-sync.md
+  task_backlog: tasks/{task_id}/backlog.md
+  task_archive: tasks/archive
+  stable_docs: docs
+  backlog: backlog
+
+task_levels:
+  small: not_required
+  medium: optional
+  heavy: required
+
+task_contract:
+  entry_file: tasks/{task_id}/plan.md
+  required_plan_sections:
+    - Requirement
+    - Approach
+    - Plan
+  recommended_plan_sections:
+    - Key Requirements
+    - Quality Gates
+  next_item: first_unchecked_markdown_item
+  handoff_schema_version: 2
+  handoff_mode_selection:
+    omitted_mode: auto
+    explicit_modes:
+      - controlled
+      - emergency
+    ambiguous_when_safe: ask
+    unsafe_to_wait: emergency
+  handoff_modes:
+    controlled:
+      consistency: verified
+      resume_policy: continue
+    emergency:
+      consistency: best-effort
+      resume_policy: stabilize-first
+  handoff_mode_sources:
+    - explicit_flag
+    - explicit_intent
+    - model_inference
+    - user_confirmation
+    - safety_fallback
+  linked_handoff_role: transition_context
+  linked_phase_role: context_only
+  recovery_context_order:
+    - latest_handoff
+    - linked_phase
+  identifiers:
+    phase: Pxx
+    inserted_phase: Pxx.y
+    work_item: Wxx
+    sub_requirement: Rxx
+    backlog_item: Bxx
+    bugfix_record: BUGxx
+
+steps:
+  classify:
+    aliases:
+      - grade
+    argument: task_description
+    owner: .agents/standards/02-task-levels-and-gates.md
+  recover:
+    aliases:
+      - resume
+      - continue
+    argument: task_path
+    owner: tasks/{task_id}/plan.md
+  handoff:
+    argument: task_path_and_optional_mode_override_reason
+    owner: .agents/standards/03-handoff-and-recovery.md
+  new:
+    aliases:
+      - create
+    argument: task_description
+    owner: tasks/_template/plan.md
+  new-complex:
+    aliases:
+      - create-complex
+    argument: task_description
+    owner: tasks/_template-complex/plan.md
+  requirement:
+    aliases:
+      - req
+    argument: task_path
+    owner: .agents/rules/requirements-analysis.md
+  design:
+    argument: task_path
+    owner: .agents/skills/design-doc/SKILL.md
+  plan:
+    aliases:
+      - todo
+    argument: task_path
+    owner: .agents/rules/todolist-before-coding.md
+  phase:
+    argument: task_path_and_topic
+    owner: tasks/README.md
+  subreq:
+    aliases:
+      - sub-requirement
+      - rxx
+    argument: task_path_and_topic
+    owner: tasks/README.md
+  implement:
+    aliases:
+      - impl
+    argument: task_path
+    owner: tasks/{task_id}/plan.md
+  review:
+    argument: task_path
+    owner: .agents/skills/implementation-review/SKILL.md
+  verify:
+    argument: task_path
+    owner: .agents/standards/02-task-levels-and-gates.md
+  merge-review:
+    argument: branch_or_commit_range
+    owner: .agents/skills/branch-merge-evaluation/SKILL.md
+  promote:
+    argument: task_path
+    owner: tasks/{task_id}/docs-sync.md
+  backlog:
+    argument: task_path_and_optional_item
+    owner: backlog/README.md
+  lint:
+    aliases:
+      - check
+    argument: optional_task_path
+    owner: .agents/skills/workflow/SKILL.md
+  closeout:
+    argument: task_path
+    owner: .agents/rules/update-docs-after-development.md
+
+legacy_policy:
+  default_read_roots:
+    - AGENTS.md
+    - .agents/workflow.yml
+    - tasks/{task_id}/plan.md
+  do_not_default_read:
+    - tasks/archive
+    - tasks/legacy
+    - tasks/requirements-legacy
+    - tasks/execution-legacy
+    - historical tasks/merge-evaluations
+    - docs/legacy

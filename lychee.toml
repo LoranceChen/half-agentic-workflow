@@ -1,0 +1,14 @@
+format = "compact"
+no_progress = true
+cache = false
+max_retries = 2
+timeout = 20
+offline = true
+include_fragments = "anchor-only"
+include_mail = false
+include_wikilinks = false
+include_verbatim = false
+hidden = true
+no_ignore = false
+extensions = ["md", "markdown"]
+exclude_all_private = true

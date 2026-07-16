@@ -1,0 +1,37 @@
+# Operating systems and editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.iml
+
+# Build and dependency outputs
+.gradle/
+build/
+dist/
+out/
+target/
+node_modules/
+.venv/
+__pycache__/
+coverage/
+
+# Runtime output
+*.log
+logs/
+tmp/
+temp/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.secret/
+
+# Agent-local settings and credentials
+/.claude/settings.local.json
+/.codex/auth.json
+/.codex/config.toml
+/.codex/*.local.*
+

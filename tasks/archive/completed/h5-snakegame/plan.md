@@ -38,8 +38,8 @@
 
 ### Phase 2 Focused Verification And Delivery
 
-- [ ] W03 执行 JavaScript 语法或静态检查，并在浏览器中验证 R1-R6 的核心交互和状态边界。
-- [ ] W04 完成 README，复核变更范围、残余风险以及文档、技能和 backlog 是否需要处理，然后准备 closeout。
+- [x] W03 执行 JavaScript 语法或静态检查，并在浏览器中验证 R1-R6 的核心交互和状态边界。
+- [x] W04 完成 README，复核变更范围、残余风险以及文档、技能和 backlog 是否需要处理，然后准备 closeout。
 
 ## Quality Gates
 

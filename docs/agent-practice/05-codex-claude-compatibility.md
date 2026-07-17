@@ -1,6 +1,6 @@
 # 05 Codex / Claude Code Compatibility
 
-公司内部可能同时有人用 Codex 和 Claude Code。建议不要为两类工具维护两套完全不同的规则，而是采用“一个通用源 + 两套轻量适配”的模式。
+团队内部可能同时有人用 Codex 和 Claude Code。建议不要为两类工具维护两套完全不同的规则，而是采用"一个通用源 + 两套轻量适配"的模式。
 
 ## 一句话策略
 
@@ -140,9 +140,9 @@ Agent Skills 是跨工具可复用的好载体，但不同工具扫描目录不�
 | 查看状态 / 上下文 | `/status` | `/context` / `/doctor` 等工具内命令 |
 | 管权限 | `/permissions` | `/permissions` |
 
-不同版本命令可能变化；讲分享时只需要强调“工具内置命令 + 项目 skill + playbook”这三层。
+不同版本命令可能变化；讲分享时只需要强调"工具内置命令 + 项目 skill + playbook"这三层。
 
 ## 官方依据
 
-- Codex: `AGENTS.md`、skills、custom prompts、slash commands 见 OpenAI Codex docs: `https://developers.openai.com/codex/`
+- Codex: `AGENTS.md`、skills、custom prompts、slash commands 见 OpenAI Codex docs: `https://learn.chatgpt.com/docs/codex`
 - Claude Code: `CLAUDE.md`、skills、slash commands、subagents 见 Claude Code docs: `https://code.claude.com/docs/`

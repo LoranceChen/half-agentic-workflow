@@ -14,3 +14,7 @@ Stable cross-task process contracts live here. This directory does not track cur
 | `13-concept-and-owner-review.md` | Concept overlap, terminology, and responsibility self-review |
 
 For workflow routing, `.agents/workflow.yml` is authoritative.
+
+> **Note on numbering**: Gaps in the sequence (05-06, 09-11) are intentional
+> placeholders retained from the source project. New standards should use the
+> next available number or be appended; do not renumber existing files.

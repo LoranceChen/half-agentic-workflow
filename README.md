@@ -145,6 +145,7 @@ The kit is safe to move into a standalone repository when these conditions hold:
 | Goal | Entry |
 |------|-------|
 | Learn the concepts | `docs/agent-practice/01-agent-basics.md` |
+| See common commands and operations | `docs/agent-practice/02-common-commands.md` |
 | See workflow and directory practices | `docs/agent-practice/03-engineering-practices.md` |
 | Follow common task cases | `docs/agent-practice/04-case-playbook.md` |
 | Use Codex and Claude together | `docs/agent-practice/05-codex-claude-compatibility.md` |

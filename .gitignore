@@ -3,7 +3,6 @@
 .idea/
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
 *.iml
 
 # Build and dependency outputs

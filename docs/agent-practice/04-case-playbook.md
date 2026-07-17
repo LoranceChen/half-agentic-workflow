@@ -1,6 +1,6 @@
 # 04 Case Playbook
 
-本文列常见使用场景。每个 case 都可以在真实项目中演示，也可以在 demo 工程中模拟。
+本文列常见使用场景。每个 case 都可以在真实项目中演示，也可以在示例工程中模拟。
 
 ## Case 1：需求分析
 
@@ -30,7 +30,7 @@
 
 ### 验收
 
-- 是否能让 owner 判断“能不能开工”。
+- 是否能让 owner 判断"能不能开工"。
 - 是否明确哪些问题不确认不能做。
 - 是否有验收口径。
 
@@ -167,7 +167,7 @@ half-agentic 哪里控制的？
 1. 先读 `AGENTS.md` 和 `.agents/workflow.yml`，只确认路由和 source of truth。
 2. 再读最窄正文 owner，例如 `.agents/standards/02-task-levels-and-gates.md`。
 3. 必要时读 `tasks/README.md` 或当前 `tasks/{task-id}/plan.md`，确认是否有 task / phase / Wxx 局部覆盖。
-4. 输出“入口路由 -> 机器可读规则 -> 正文 owner -> 局部 override”的控制链。
+4. 输出"入口路由 -> 机器可读规则 -> 正文 owner -> 局部 override"的控制链。
 5. 明确哪些文件只是解释材料，例如分享稿、demo 文档或历史 task phase。
 
 ### 期望输出示例
@@ -188,7 +188,7 @@ half-agentic 哪里控制的？
 
 - 是否先从入口和 manifest 找 owner，而不是全文搜索后拼答案。
 - 是否区分控制点、路由点、局部覆盖和解释材料。
-- 是否能说明“没有局部 override 时继承哪个默认”。
+- 是否能说明"没有局部 override 时继承哪个默认"。
 - 是否用最少必要上下文回答问题。
 
 ## Case 4：长任务交接与恢复
@@ -220,7 +220,7 @@ half-agentic 哪里控制的？
 ### 验收
 
 - 新会话能从明确 task 路径、第一未完成项和最新 record 恢复。
-- emergency record 明确说明未知和在途状态，不伪造“已验证”。
+- emergency record 明确说明未知和在途状态，不伪造"已验证"。
 - recover 会校验 schema、task、active item、mode source 和 mode tuple，不扫描 `records/` 猜最新状态。
 - handoff 没有触发 commit、rollback、deploy、数据操作或外部清理。
 
@@ -288,10 +288,10 @@ half-agentic 哪里控制的？
 
 ## 现场演示建议
 
-优先用 demo 工程演示：
+优先用示例工程演示：
 
 ```text
 red test -> bugfix prompt -> green test -> review prompt -> skill extraction
 ```
 
-真实项目 case 用来解释“为什么 demo 这样设计”，不要现场直接改真实业务代码。
+真实项目 case 用来解释"为什么示例这样设计"，不要现场直接改真实业务代码。

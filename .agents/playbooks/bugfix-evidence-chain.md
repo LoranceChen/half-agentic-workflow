@@ -1,5 +1,7 @@
 # Prompt: Bugfix Evidence Chain
 
+Canonical owner: `.agents/skills/bugfix-evidence-chain/SKILL.md`
+
 请按 bugfix 证据链处理这个问题。
 
 先读：
@@ -24,11 +26,13 @@
 ```markdown
 Symptom
 Evidence
+Timeline
 Root Cause
 Wrong Path
 Fix
 Verification
 Residual Risk
+Plan Impact
 ```
 
 约束：
@@ -39,6 +43,54 @@ Residual Risk
 - 如果需要越过范围，先停止并说明原因。
 
 问题材料：
+
+```text
+<paste logs, failing test, or report here>
+```
+
+---
+
+Handle this bug using the bugfix evidence chain.
+
+Read first:
+
+- `AGENTS.md`
+- Current task docs or bug report
+- Relevant logs / tests / source code
+
+Steps:
+
+1. Describe the symptom and impact scope.
+2. Attempt to reproduce, or run the existing failing test.
+3. Build a timeline.
+4. Identify the source of truth.
+5. Separate preceding symptoms from the direct root cause.
+6. Make the smallest fix.
+7. Run the smallest verification.
+8. Update the bugfix note.
+
+Output requirements:
+
+```markdown
+Symptom
+Evidence
+Timeline
+Root Cause
+Wrong Path
+Fix
+Verification
+Residual Risk
+Plan Impact
+```
+
+Constraints:
+
+- Do not do broad refactoring.
+- Do not delete tests.
+- Do not write unverified inferences as established facts.
+- If you need to go beyond scope, stop first and explain why.
+
+Bug material:
 
 ```text
 <paste logs, failing test, or report here>

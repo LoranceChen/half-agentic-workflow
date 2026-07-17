@@ -34,11 +34,13 @@ Use this skill when a bugfix needs more than a one-line local correction.
 ```markdown
 Symptom
 Evidence
+Timeline
 Root Cause
 Wrong Path
 Fix
 Verification
 Residual Risk
+Plan Impact
 ```
 
 For a task-local bugfix note:

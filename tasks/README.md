@@ -178,12 +178,13 @@ Minimal shape:
 
 ## Symptom
 ## Evidence
-## Attempts
+## Timeline
 ## Root Cause
-## Decision
+## Wrong Path
 ## Fix
 ## Verification
-## Follow-Up
+## Residual Risk
+## Plan Impact
 ```
 
 ## Phase Files And Local Checklists
